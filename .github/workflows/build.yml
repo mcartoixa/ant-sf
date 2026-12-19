@@ -21,6 +21,14 @@ jobs:
       uses: actions/checkout@v4
       with:
         fetch-depth: 0
+    - name: Check version against tag
+      if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      run: |
+        version="${PACKAGE_VERSION%.*}"
+        if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+          echo "::error::Tag $GITHUB_REF_NAME does not match version $version in PACKAGE_VERSION"
+          exit 1
+        fi
     - name: Set up JDK 11
       uses: actions/setup-java@v3
       with:
@@ -60,6 +68,11 @@ jobs:
         name: artifacts
         path: |
           tmp/out/bin/**.*
+    - name: Archive documentation
+      if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: docs/
     - name: Archive logs
       if: ${{ always() }}
       uses: actions/upload-artifact@v4
@@ -91,3 +104,18 @@ jobs:
         draft: true
         files: |
           tmp/out/bin/**.*
+
+  publish-documentation:
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v5
