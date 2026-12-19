@@ -56,6 +56,12 @@ public class ImportTreeTaskTest {
     }
 
     @Test
+    public void executeShouldRunDataImportTreeCommand() {
+        buildRule.executeTarget("execute");
+        Assert.assertTrue("Full log should contain data import tree command", buildRule.getFullLog().contains("'data'" + System.lineSeparator() + "'import'" + System.lineSeparator() + "'tree'" + System.lineSeparator()));
+    }
+
+    @Test
     public void executeShouldAddJsonArgument() {
         buildRule.executeTarget("execute");
         Assert.assertTrue("Full log should contain --json argument", buildRule.getFullLog().contains("'--json'"));

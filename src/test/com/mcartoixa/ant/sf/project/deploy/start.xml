@@ -13,6 +13,24 @@
     <sf:project-deploy-start targetorg="testorganization" sourcedir="C:\ant-sf" statusproperty="execute.status" resultproperty="execute.result" executable="${sf-path}" />
   </target>
 
+  <target name="execute-lists" depends="init">
+    <sf:project-deploy-start targetorg="testorganization" executable="${sf-path}">
+      <metadata>ApexClass:MyClass</metadata>
+      <metadata>ApexClass:MyOtherClass</metadata>
+      <sourcedir path="force-app" />
+      <sourcedir path="other-app" />
+      <tests>MyClassTest</tests>
+      <tests>MyOtherClassTest</tests>
+    </sf:project-deploy-start>
+  </target>
+
+  <target name="execute-metadatadirs" depends="init">
+    <sf:project-deploy-start targetorg="testorganization" executable="${sf-path}">
+      <metadatadir path="mdapi" />
+      <metadatadir path="other-mdapi" />
+    </sf:project-deploy-start>
+  </target>
+
   <target name="execute-quiet" depends="init">
     <sf:project-deploy-start quiet="true" executable="${sf-path}" />
   </target>

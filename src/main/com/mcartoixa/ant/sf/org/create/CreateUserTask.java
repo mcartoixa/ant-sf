@@ -75,7 +75,7 @@ public class CreateUserTask extends SfTask {
 
     public void setAlias(final String alias) {
         if (alias != null && !alias.isEmpty()) {
-            getCommandline().createArgument().setValue("--alias");
+            getCommandline().createArgument().setValue("--set-alias");
             getCommandline().createArgument().setValue(alias);
         }
     }

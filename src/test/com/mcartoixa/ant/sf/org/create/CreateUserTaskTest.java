@@ -62,6 +62,12 @@ public class CreateUserTaskTest {
     }
 
     @Test
+    public void executeShouldAddSetAliasArgument() {
+        buildRule.executeTarget("execute");
+        Assert.assertTrue("Full log should contain --set-alias argument", buildRule.getFullLog().contains("'--set-alias'" + System.lineSeparator() + "'testalias'"));
+    }
+
+    @Test
     public void executeShouldAddParamsArgument() {
         buildRule.executeTarget("execute");
         Assert.assertTrue("Full log should contain ParamName=paramValue argument value", buildRule.getFullLog().contains("ParamName=paramValue"));

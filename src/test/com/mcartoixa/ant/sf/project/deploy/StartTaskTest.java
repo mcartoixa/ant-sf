@@ -15,6 +15,7 @@
  */
 package com.mcartoixa.ant.sf.project.deploy;
 
+import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.BuildFileRule;
 import org.apache.tools.ant.Project;
 import org.junit.Assert;
@@ -59,6 +60,37 @@ public class StartTaskTest {
     public void executeShouldAddTargetOrgArgument() {
         buildRule.executeTarget("execute");
         Assert.assertTrue("Full log should contain --target-org argument", buildRule.getFullLog().contains("'--target-org'" + System.lineSeparator() + "'testorganization'"));
+    }
+
+    @Test
+    public void executeShouldRepeatMetadataArgument() {
+        buildRule.executeTarget("execute-lists");
+        final String log = buildRule.getFullLog();
+        Assert.assertTrue("Full log should contain a --metadata argument for the first metadata", log.contains("'--metadata'" + System.lineSeparator() + "'ApexClass:MyClass'"));
+        Assert.assertTrue("Full log should contain a --metadata argument for the second metadata", log.contains("'--metadata'" + System.lineSeparator() + "'ApexClass:MyOtherClass'"));
+    }
+
+    @Test
+    public void executeShouldRepeatSourcedirArgument() {
+        buildRule.executeTarget("execute-lists");
+        final String log = buildRule.getFullLog();
+        Assert.assertTrue("Full log should contain a --source-dir argument for the first directory", log.contains("'--source-dir'" + System.lineSeparator() + "'" + buildRule.getProject().resolveFile("force-app").getAbsolutePath() + "'"));
+        Assert.assertTrue("Full log should contain a --source-dir argument for the second directory", log.contains("'--source-dir'" + System.lineSeparator() + "'" + buildRule.getProject().resolveFile("other-app").getAbsolutePath() + "'"));
+    }
+
+    @Test
+    public void executeShouldRepeatTestsArgument() {
+        buildRule.executeTarget("execute-lists");
+        final String log = buildRule.getFullLog();
+        Assert.assertTrue("Full log should contain a --tests argument for the first test", log.contains("'--tests'" + System.lineSeparator() + "'MyClassTest'"));
+        Assert.assertTrue("Full log should contain a --tests argument for the second test", log.contains("'--tests'" + System.lineSeparator() + "'MyOtherClassTest'"));
+    }
+
+    @Test
+    public void executeWithSeveralMetadataDirsShouldFail() {
+        thrown.expect(BuildException.class);
+        thrown.expectMessage("Only one metadata directory or zip file can be deployed");
+        buildRule.executeTarget("execute-metadatadirs");
     }
 
     @Test

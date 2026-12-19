@@ -21,10 +21,9 @@ import com.mcartoixa.ant.sf.apex.TestLevel;
 import com.mcartoixa.ant.sf.apex.TestNameWrapper;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
+import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.Project;
-import org.apache.tools.ant.types.Commandline;
 import org.apache.tools.ant.types.Path;
 import org.apache.tools.ant.types.Reference;
 import org.json.JSONArray;
@@ -34,6 +33,7 @@ import org.json.JSONObject;
  *
  * @author Mathieu Cartoixa
  */
+@SuppressWarnings("PMD.GodClass")
 public class StartTask extends SfTask {
 
     /* default */ class JsonParser extends SfTask.JsonParser {
@@ -291,39 +291,38 @@ public class StartTask extends SfTask {
     }
 
     @Override
+    protected void checkConfiguration() {
+        if (this.metadataDir != null && this.metadataDir.size() > 1) {
+            throw new BuildException("Only one metadata directory or zip file can be deployed at a time.", getLocation());
+        }
+
+        super.checkConfiguration();
+    }
+
+    @Override
     protected void createArguments() {
-        if (!this.metadata.isEmpty()) {
+        for (final String m : this.metadata) {
             getCommandline().createArgument().setValue("--metadata");
-            getCommandline().createArgument().setValue(String.join(",", this.metadata));
+            getCommandline().createArgument().setValue(m);
         }
 
         if (this.metadataDir != null) {
-            // Commandline.Argument cannot join path with commas, so we are faking it
-            final Commandline.Argument fakeArg = new Commandline.Argument();
-            fakeArg.setPath(this.metadataDir);
-            final String[] sp = Arrays.stream(fakeArg.getParts())
-                    .map(p -> p.replace(File.pathSeparatorChar, ','))
-                    .toArray(String[]::new);
-
-            getCommandline().createArgument().setValue("--metadata-dir");
-            getCommandline().createArgument().setValue(String.join(",", sp));
+            for (final String md : this.metadataDir.list()) {
+                getCommandline().createArgument().setValue("--metadata-dir");
+                getCommandline().createArgument().setValue(md);
+            }
         }
 
         if (this.sourceDir != null) {
-            // Commandline.Argument cannot join path with commas, so we are faking it
-            final Commandline.Argument fakeArg = new Commandline.Argument();
-            fakeArg.setPath(this.sourceDir);
-            final String[] sp = Arrays.stream(fakeArg.getParts())
-                    .map(p -> p.replace(File.pathSeparatorChar, ','))
-                    .toArray(String[]::new);
-
-            getCommandline().createArgument().setValue("--source-dir");
-            getCommandline().createArgument().setValue(String.join(",", sp));
+            for (final String sd : this.sourceDir.list()) {
+                getCommandline().createArgument().setValue("--source-dir");
+                getCommandline().createArgument().setValue(sd);
+            }
         }
 
-        if (!this.tests.isEmpty()) {
+        for (final String t : this.tests) {
             getCommandline().createArgument().setValue("--tests");
-            getCommandline().createArgument().setValue(String.join(",", this.tests));
+            getCommandline().createArgument().setValue(t);
         }
 
         getCommandline().createArgument().setValue("--wait");

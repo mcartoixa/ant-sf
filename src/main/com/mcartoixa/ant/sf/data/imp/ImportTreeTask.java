@@ -16,7 +16,6 @@
 package com.mcartoixa.ant.sf.data.imp;
 
 import com.mcartoixa.ant.sf.ISfJsonParser;
-import com.mcartoixa.ant.sf.Phase;
 import com.mcartoixa.ant.sf.SfTask;
 import java.io.File;
 import java.io.IOException;
@@ -145,17 +144,9 @@ public class ImportTreeTask extends SfTask {
         super.checkConfiguration();
     }
 
-    @SuppressWarnings("PMD.OnlyOneReturn")
     @Override
     protected String[] getCommand() {
-        switch (this.phase) {
-            case beta:
-                return new String[] { "data", "import", "beta", "tree" };
-            case legacy:
-                return new String[] { "data", "import", "legacy", "tree" };
-            default:
-                return new String[] { "data", "import", "tree" };
-        }
+        return new String[] { "data", "import", "tree" };
     }
 
     public void addFileset(final FileSet set) {
@@ -167,10 +158,6 @@ public class ImportTreeTask extends SfTask {
             this.resources = new Union();
         }
         this.resources.add(list);
-    }
-
-    public void setPhase(final Phase phase) {
-        this.phase = phase;
     }
 
     public void setPlan(final File plan) {
@@ -249,7 +236,6 @@ public class ImportTreeTask extends SfTask {
 
     private final transient List<FileSet> fileSets = new ArrayList<>();
     private transient File plan;
-    private transient Phase phase = Phase.current;
     private transient String refProperty;
     private transient Union resources = null;
 }

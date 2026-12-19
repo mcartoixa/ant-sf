@@ -10,7 +10,7 @@
   </target>
 
   <target name="execute" depends="init">
-    <sf:org-create-user targetorg="testorganization" statusproperty="execute.status" resultproperty="execute.result" referenceproperty="execute.reference" executable="${sf-path}">
+    <sf:org-create-user targetorg="testorganization" alias="testalias" statusproperty="execute.status" resultproperty="execute.result" referenceproperty="execute.reference" executable="${sf-path}">
       <param name="ParamName" value="paramValue" />
     </sf:org-create-user>
   </target>

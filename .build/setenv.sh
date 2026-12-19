@@ -38,12 +38,13 @@ esac
 if [ -z "$_sf_platform" ]; then
     error "Could not install the Salesforce CLI: unsupported platform $(uname -s) $(uname -m)"
 else
-    export SF_HOME=$(pwd)/.tmp/sf-$_sf_platform
+    export SF_HOME=$(pwd)/.tmp/sf-v$_SF_VERSION-$_sf_platform
     if [ ! -f "$SF_HOME/bin/sf" ]; then
-        wget -nv $_wget_interactive_options -O .tmp/sf-$_sf_platform.tar.gz https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-$_sf_platform.tar.gz \
+        # The GitHub release tag is the version without the commit SHA
+        wget -nv $_wget_interactive_options -O .tmp/sf-v$_SF_VERSION-$_sf_platform.tar.gz https://github.com/salesforcecli/cli/releases/download/${_SF_VERSION%%-*}/sf-v$_SF_VERSION-$_sf_platform.tar.gz \
             && mkdir -p "$SF_HOME" \
-            && tar -xzf .tmp/sf-$_sf_platform.tar.gz --strip-components=1 -C "$SF_HOME" \
-            || error "Could not install the Salesforce CLI"
+            && tar -xzf .tmp/sf-v$_SF_VERSION-$_sf_platform.tar.gz --strip-components=1 -C "$SF_HOME" \
+            || error "Could not install the Salesforce CLI $_SF_VERSION"
     fi
     echo \$SF_HOME=$SF_HOME
 fi
