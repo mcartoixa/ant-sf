@@ -65,12 +65,13 @@ a dependency manager like [Apache Ivy](http://ant.apache.org/ivy/) (preferred). 
 ## Development
 
 ### Prerequisites
-* [Java SE Development Kit 11.0.20](https://www.oracle.com/java/technologies/downloads/#java11)
+* Java Development Kit 11 (e.g. [Eclipse Temurin](https://adoptium.net/temurin/releases)):
   * Ubuntu:
-    * [Follow the procedure](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-on-ubuntu-22-04#option-2-installing-oracle-jdk-11).
-    * Set the `JAVA_HOME` environment variable in your `~/.profile` file: `export JAVA_HOME="/usr/lib/jvm/java-11-oracle/jre"`.
+    * [Add the Adoptium repository](https://adoptium.net/installation/linux/) and install the JDK: `sudo apt install temurin-11-jdk`.
+    * Set the `JAVA_HOME` environment variable in your `~/.profile` file: `export JAVA_HOME="$(dirname $(dirname $(readlink -f $(which javac))))"`.
   * Windows:
-    * Execute the installer.
+    * Execute the MSI installer, and select either the `JAVA_HOME` environment variable or the JavaSoft (Oracle) registry keys feature (neither is installed by default).
+    * Or [install silently](https://adoptium.net/installation/windows/): `msiexec /i <package>.msi ADDLOCAL=FeatureMain,FeatureEnvironment,FeatureJarFileRunWith,FeatureJavaHome INSTALLDIR="c:\Program Files\Temurin\" /quiet`.
 * Perl (unused on Windows) :
   * Ubuntu:
     * `sudo apt install perl`
