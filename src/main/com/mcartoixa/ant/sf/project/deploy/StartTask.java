@@ -345,6 +345,6 @@ public class StartTask extends SfTask {
     private transient int wait = 33;
     private transient Path metadataDir;
     private transient Path sourceDir;
-    private transient final List<String> tests = new ArrayList<>();
-    private transient final List<String> metadata = new ArrayList<>();
+    private final transient List<String> tests = new ArrayList<>();
+    private final transient List<String> metadata = new ArrayList<>();
 }

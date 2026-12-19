@@ -136,11 +136,10 @@ public class GeneratePasswordTask extends SfTask {
         return new GeneratePasswordTask.JsonParser();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getReferencesProperty() {
         return this.refProperty;
     }
 
     private transient String refProperty;
-    private transient final List<String> usernames = new ArrayList<>();
+    private final transient List<String> usernames = new ArrayList<>();
 }

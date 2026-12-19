@@ -42,7 +42,7 @@ import org.xml.sax.SAXException;
  *
  * @author Mathieu Cartoixa
  */
-@SuppressWarnings({"PMD.GodClass", "PMD.TestClassWithoutTestCases"})
+@SuppressWarnings("PMD.GodClass")
 public class RunTestTask extends SfTask {
 
     /* default */ class JsonParser extends SfTask.JsonParser {
@@ -120,7 +120,7 @@ public class RunTestTask extends SfTask {
         }
     }
 
-    private final static class TempDirectoryHelper {
+    private static final class TempDirectoryHelper {
 
         private TempDirectoryHelper() {
         }
@@ -128,7 +128,6 @@ public class RunTestTask extends SfTask {
         // temporary directory location
         private static final File TMPDIR = new File(System.getProperty("java.io.tmpdir"));
 
-        @SuppressWarnings("PMD.DefaultPackage")
         /* default */ static File location() {
             return TMPDIR;
         }
@@ -136,7 +135,6 @@ public class RunTestTask extends SfTask {
         // file name generation
         private static final SecureRandom RANDOM = new SecureRandom();
 
-        @SuppressWarnings("PMD.DefaultPackage")
         /* default */ static File generateDirectory(final String prefix, final String suffix, final File dir)
                 throws IOException {
             long n = RANDOM.nextLong();
@@ -218,7 +216,6 @@ public class RunTestTask extends SfTask {
         this.wait = wait;
     }
 
-    @SuppressWarnings("PMD.ConfusingTernary")
     @Override
     protected void checkConfiguration() {
         if (!this.classes.isEmpty() && !this.suites.isEmpty()) {
@@ -269,7 +266,6 @@ public class RunTestTask extends SfTask {
         super.createArguments();
     }
 
-    @SuppressWarnings({"PMD.ConfusingTernary", "PMD.DataflowAnomalyAnalysis"})
     @Override
     protected void onExecuted(final int result) {
         final File[] resultFiles = this.getToDir().listFiles(new FilenameFilter() {
@@ -310,7 +306,6 @@ public class RunTestTask extends SfTask {
         this.runId = runId;
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     // AggregateTransformer requires a valid XMLResultAggregator instance
     private XMLResultAggregator getXMLResultAggregator() {
         final XMLResultAggregator ret = new XMLResultAggregator() {
@@ -323,17 +318,14 @@ public class RunTestTask extends SfTask {
         return ret;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getRunId() {
         return this.runId;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getToFile() {
         return this.toFile;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ File getToDir() {
         return this.toDir;
     }
@@ -357,8 +349,8 @@ public class RunTestTask extends SfTask {
     private transient String runId;
     private transient String toFile;
     private transient File toDir;
-    private transient final List<AggregateTransformer> transformers = new ArrayList<>();
-    private transient final List<String> classes = new ArrayList<>();
-    private transient final List<String> suites = new ArrayList<>();
-    private transient final List<String> tests = new ArrayList<>();
+    private final transient List<AggregateTransformer> transformers = new ArrayList<>();
+    private final transient List<String> classes = new ArrayList<>();
+    private final transient List<String> suites = new ArrayList<>();
+    private final transient List<String> tests = new ArrayList<>();
 }

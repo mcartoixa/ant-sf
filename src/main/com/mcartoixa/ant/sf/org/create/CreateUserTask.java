@@ -104,7 +104,6 @@ public class CreateUserTask extends SfTask {
         }
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     @Override
     protected void createArguments() {
         this.params.forEach((p) -> {
@@ -121,7 +120,6 @@ public class CreateUserTask extends SfTask {
         return new CreateUserTask.JsonParser();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getReferenceProperty() {
         return this.refProperty;
     }

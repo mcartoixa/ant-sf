@@ -17,6 +17,7 @@ package com.mcartoixa.ant.sf;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import org.apache.tools.ant.Project;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -39,7 +40,7 @@ public class JsonOutputStream extends ByteArrayOutputStream {
 
     @Override
     public void close() throws IOException {
-        this.processBuffer(new String(this.toByteArray()));
+        this.processBuffer(new String(this.toByteArray(), StandardCharsets.UTF_8));
     }
 
     private void processBuffer(final String string) throws IOException {

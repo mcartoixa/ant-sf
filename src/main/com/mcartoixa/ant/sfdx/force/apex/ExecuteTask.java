@@ -34,7 +34,6 @@ public class ExecuteTask extends SfdxTask {
             super();
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         @Override
         protected void doParse(final JSONObject json) {
             super.doParse(json);
@@ -100,7 +99,6 @@ public class ExecuteTask extends SfdxTask {
         return new ExecuteTask.JsonParser();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ File getApexCodeFile() {
         return this.apexCodefile;
     }

@@ -127,7 +127,6 @@ public class InstallTask extends SfTask {
         return new JsonParser();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getPackage() {
         return this.packageId;
     }

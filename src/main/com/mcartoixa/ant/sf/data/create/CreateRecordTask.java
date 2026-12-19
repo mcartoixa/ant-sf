@@ -36,7 +36,6 @@ public class CreateRecordTask extends SfTask {
             super();
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         @Override
         protected void doParse(final JSONObject json) {
             super.doParse(json);
@@ -111,7 +110,6 @@ public class CreateRecordTask extends SfTask {
         }
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     @Override
     protected void createArguments() {
         if (!this.fields.isEmpty()) {
@@ -136,7 +134,6 @@ public class CreateRecordTask extends SfTask {
         return new CreateRecordTask.JsonParser();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getReferenceProperty() {
         return this.refProperty;
     }

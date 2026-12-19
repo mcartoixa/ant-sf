@@ -107,7 +107,6 @@ public class RetrieveTask extends SfdxTask {
         arg.setValue(Integer.toString(wait));
     }
 
-    @SuppressWarnings("PMD.ConfusingTernary")
     @Override
     protected void createArguments() {
         if (!packages.isEmpty()) {
@@ -128,5 +127,5 @@ public class RetrieveTask extends SfdxTask {
         return new RetrieveTask.JsonParser();
     }
 
-    private transient final List<String> packages = new ArrayList<>();
+    private final transient List<String> packages = new ArrayList<>();
 }

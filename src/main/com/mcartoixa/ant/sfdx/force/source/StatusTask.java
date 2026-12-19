@@ -73,9 +73,6 @@ public class StatusTask extends SfdxTask {
             case Remote:
                 arg.setValue("-r");
                 break;
-            default:
-                arg.setValue("");
-                break;
         }
     }
 

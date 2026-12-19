@@ -90,7 +90,6 @@ public class SetTask extends SfdxTask {
         return "force:alias:set";
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     @Override
     protected void createArguments() {
         this.aliases.forEach((p) -> {

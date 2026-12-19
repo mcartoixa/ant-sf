@@ -37,7 +37,6 @@ public class ListTask extends SfTask {
             this.scratchOrgs = new ArrayList<>();
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         @Override
         protected void doParse(final JSONObject json) {
             super.doParse(json);

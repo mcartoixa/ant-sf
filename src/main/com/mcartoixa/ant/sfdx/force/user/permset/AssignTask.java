@@ -33,7 +33,6 @@ public class AssignTask extends SfdxTask {
             super();
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         @Override
         protected void doParse(final JSONObject json) {
             super.doParse(json);

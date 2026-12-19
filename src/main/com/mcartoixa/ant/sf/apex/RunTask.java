@@ -37,7 +37,7 @@ public class RunTask extends SfTask {
             super();
         }
 
-        @SuppressWarnings({"PMD.AssignmentInOperand", "PMD.AvoidLiteralsInIfCondition", "PMD.CognitiveComplexity", "PMD.DataflowAnomalyAnalysis", "PMD.NPathComplexity"})
+        @SuppressWarnings({"PMD.AssignmentInOperand", "PMD.AvoidLiteralsInIfCondition", "PMD.CognitiveComplexity", "PMD.NPathComplexity"})
         @Override
         protected void doParse(final JSONObject json) {
             super.doParse(json);
@@ -82,7 +82,7 @@ public class RunTask extends SfTask {
                                                 RunTask.this.getProject().setNewProperty(logProperty + "." + p[0].trim().toLowerCase(Locale.ROOT), p[1].trim());
                                             }
                                         } else {
-                                            int level;
+                                            final int level;
                                             switch (elements[3]) {
                                                 case "ERROR":
                                                     level = Project.MSG_ERR;
@@ -161,11 +161,9 @@ public class RunTask extends SfTask {
         }
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ File getFile() {
         return this.file;
     }
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getLogProperty() {
         return this.logProperty;
     }

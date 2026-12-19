@@ -188,7 +188,6 @@ public class ImportTreeTask extends SfTask {
         }
     }
 
-    @SuppressWarnings({"PMD.DataflowAnomalyAnalysis", "PMD.NPathComplexity"})
     @Override
     protected void createArguments() {
         final StringBuilder sobjecttreefiles = new StringBuilder();
@@ -244,12 +243,11 @@ public class ImportTreeTask extends SfTask {
         return new ImportTreeTask.JsonParser();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getReferencesProperty() {
         return this.refProperty;
     }
 
-    private transient final List<FileSet> fileSets = new ArrayList<>();
+    private final transient List<FileSet> fileSets = new ArrayList<>();
     private transient File plan;
     private transient Phase phase = Phase.current;
     private transient String refProperty;

@@ -145,5 +145,5 @@ public class ConvertSourceTask extends SfTask {
     }
 
     private transient Path sourceDir;
-    private transient final List<String> metadata = new ArrayList<>();
+    private final transient List<String> metadata = new ArrayList<>();
 }

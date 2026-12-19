@@ -213,7 +213,7 @@
     </exec>
   </target>
 
-  <target name="analyze.pmd" depends="prepare.tmp,prepare.dependencies,init" description="Runs PMD on the project.">
+  <target name="analyze.pmd" depends="prepare.tmp,prepare.dependencies,init,compile" description="Runs PMD on the project.">
     <taskdef name="pmd" classname="net.sourceforge.pmd.ant.PMDTask">
       <classpath>
         <fileset dir="${ivy.lib.dir}/analysis">
@@ -226,6 +226,11 @@
     </condition>
 
     <pmd failOnRuleViolation="true" cacheLocation="${tmp.obj.dir}/pmd.cache">
+      <auxClasspath>
+        <pathelement location="${java.home}/lib/jrt-fs.jar" />
+        <pathelement path="${javac.classpath}" />
+        <pathelement location="${build.classes.dir}" />
+      </auxClasspath>
       <fileset dir="${src.dir}">
         <include name="**/*.java" />
       </fileset>

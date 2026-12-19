@@ -217,6 +217,6 @@ public class DeployTask extends SfdxTask {
 
     private transient int wait = 33;
     private transient Path sourcePath;
-    private transient final List<String> runTests = new ArrayList<>();
-    private transient final List<String> metadata = new ArrayList<>();
+    private final transient List<String> runTests = new ArrayList<>();
+    private final transient List<String> metadata = new ArrayList<>();
 }

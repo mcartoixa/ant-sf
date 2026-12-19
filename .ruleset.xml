@@ -13,6 +13,8 @@
     <!-- False positives... -->
     <exclude name="CommentDefaultAccessModifier" />
     <exclude name="FieldDeclarationsShouldBeAtStartOfClass" />
+    <!-- Conflicts with final local variables, which must be initialized where declared -->
+    <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock" />
     <exclude name="ShortVariable" />
     <exclude name="UnnecessaryConstructor" />
   </rule>

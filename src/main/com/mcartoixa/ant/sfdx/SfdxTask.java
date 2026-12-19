@@ -39,7 +39,6 @@ public abstract class SfdxTask extends Task {
         protected JsonParser() {
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         @Override
         public void log(final String message, final int level) {
             if (message != null && !message.isEmpty()) {
@@ -70,7 +69,7 @@ public abstract class SfdxTask extends Task {
             }
         }
 
-        @SuppressWarnings({"PMD.DataflowAnomalyAnalysis", "PMD.NPathComplexity"})
+        @SuppressWarnings("PMD.NPathComplexity")
         protected void doParse(final JSONObject json) {
             final int status = json.optInt("status");
             if (SfdxTask.this.getStatusProperty() != null && !SfdxTask.this.getStatusProperty().isEmpty()) {
@@ -126,7 +125,6 @@ public abstract class SfdxTask extends Task {
             }
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         protected void parseJsonValue(final String property, final String key, final Object value) {
             if (value instanceof JSONObject) {
                 parseJsonObject(property + "." + key, (JSONObject) value);
@@ -144,7 +142,6 @@ public abstract class SfdxTask extends Task {
             }
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         protected void parseJsonObject(final String property, final JSONObject object) {
             object.keySet().forEach((key) -> {
                 parseJsonValue(property, key.toLowerCase(Locale.ROOT), object.get(key));
@@ -226,7 +223,6 @@ public abstract class SfdxTask extends Task {
         this.statusProperty = statusProperty;
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis") // cf. https://stackoverflow.com/a/21608520/8696
     protected void checkConfiguration() {
         if (this.getExecutable() == null) {
             this.setExecutable("sfdx");
@@ -292,22 +288,18 @@ public abstract class SfdxTask extends Task {
         this.errorMessage = message;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getExecutable() {
         return this.getCommandline().getExecutable();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getJsonProperty() {
         return this.jsonProperty;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getResultProperty() {
         return this.resultProperty;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getStatusProperty() {
         return this.statusProperty;
     }

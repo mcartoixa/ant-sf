@@ -16,6 +16,7 @@ IF ERRORLEVEL 1 GOTO ERROR_EXT
 
 
 
+SET _EXIT_CODE=0
 SET NO_PAUSE=0
 SET PROJECT=build.xml
 SET TARGET=build
@@ -117,6 +118,7 @@ GOTO SHOW_USAGE
 :: End
 :: -------------------------------------------------------------------
 :END_ERROR
+SET _EXIT_CODE=1
 ECHO.
 ECHO [41m                                                                                [0m
 ECHO [41;1mThe build failed                                                                [0m
@@ -124,4 +126,5 @@ ECHO [41m                                                                      
 
 :END
 @IF NOT "%NO_PAUSE%"=="1" PAUSE
-ENDLOCAL
+:: _EXIT_CODE is expanded before ENDLOCAL discards it
+ENDLOCAL & EXIT /B %_EXIT_CODE%

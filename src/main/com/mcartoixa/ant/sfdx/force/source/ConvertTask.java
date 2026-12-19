@@ -145,5 +145,5 @@ public class ConvertTask extends SfdxTask {
     }
 
     private transient Path sourcePath;
-    private transient final List<String> metadata = new ArrayList<>();
+    private final transient List<String> metadata = new ArrayList<>();
 }

@@ -37,7 +37,6 @@ public class CreateTask extends SfdxTask {
             super();
         }
 
-        @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
         @Override
         protected void doParse(final JSONObject json) {
             super.doParse(json);
@@ -104,7 +103,6 @@ public class CreateTask extends SfdxTask {
         }
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     @Override
     protected void createArguments() {
         if (!this.fields.isEmpty()) {

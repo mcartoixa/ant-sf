@@ -158,7 +158,6 @@ public class ImportTask extends SfdxTask {
         }
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     @Override
     protected void createArguments() {
         final StringBuilder sobjecttreefiles = new StringBuilder();
@@ -210,6 +209,6 @@ public class ImportTask extends SfdxTask {
         return new ImportTask.JsonParser();
     }
 
-    private transient final List<FileSet> fileSets = new ArrayList<>();
+    private final transient List<FileSet> fileSets = new ArrayList<>();
     private transient Union resources = null;
 }

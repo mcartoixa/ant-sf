@@ -35,7 +35,7 @@ public class UpsertBulkTask extends SfTask {
             super();
         }
 
-        @SuppressWarnings({"PMD.CognitiveComplexity", "PMD.EmptyCatchBlock"})
+        @SuppressWarnings("PMD.CognitiveComplexity")
         @Override
         protected void doParse(final JSONObject json) {
             if (!UpsertBulkTask.this.getQuiet()) {
@@ -166,12 +166,10 @@ public class UpsertBulkTask extends SfTask {
         return new UpsertBulkTask.JsonParser();
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getSobject() {
         return this.sobject;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getReferencesProperty() {
         return this.refProperty;
     }

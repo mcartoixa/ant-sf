@@ -119,7 +119,7 @@ public class RunTask extends SfdxTask {
         }
     }
 
-    private final static class TempDirectoryHelper {
+    private static final class TempDirectoryHelper {
 
         private TempDirectoryHelper() {
         }
@@ -127,7 +127,6 @@ public class RunTask extends SfdxTask {
         // temporary directory location
         private static final File TMPDIR = new File(System.getProperty("java.io.tmpdir"));
 
-        @SuppressWarnings("PMD.DefaultPackage")
         /* default */ static File location() {
             return TMPDIR;
         }
@@ -135,7 +134,6 @@ public class RunTask extends SfdxTask {
         // file name generation
         private static final SecureRandom RANDOM = new SecureRandom();
 
-        @SuppressWarnings("PMD.DefaultPackage")
         /* default */ static File generateDirectory(final String prefix, final String suffix, final File dir)
                 throws IOException {
             long n = RANDOM.nextLong();
@@ -272,7 +270,6 @@ public class RunTask extends SfdxTask {
         super.createArguments();
     }
 
-    @SuppressWarnings({"PMD.ConfusingTernary", "PMD.DataflowAnomalyAnalysis"})
     @Override
     protected void onExecuted(final int result) {
         final File[] resultFiles = this.toDir.listFiles(new FilenameFilter() {
@@ -313,7 +310,6 @@ public class RunTask extends SfdxTask {
         this.runId = runId;
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     // AggregateTransformer requires a valid XMLResultAggregator instance
     private XMLResultAggregator getXMLResultAggregator() {
         final XMLResultAggregator ret = new XMLResultAggregator() {
@@ -326,17 +322,14 @@ public class RunTask extends SfdxTask {
         return ret;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getRunId() {
         return this.runId;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ String getToFile() {
         return this.toFile;
     }
 
-    @SuppressWarnings("PMD.DefaultPackage")
     /* default */ File getToDir() {
         return this.toDir;
     }
@@ -360,8 +353,8 @@ public class RunTask extends SfdxTask {
     private transient String runId;
     private transient String toFile;
     private transient File toDir;
-    private transient final List<AggregateTransformer> transformers = new ArrayList<>();
-    private transient final List<String> classes = new ArrayList<>();
-    private transient final List<String> suites = new ArrayList<>();
-    private transient final List<String> tests = new ArrayList<>();
+    private final transient List<AggregateTransformer> transformers = new ArrayList<>();
+    private final transient List<String> classes = new ArrayList<>();
+    private final transient List<String> suites = new ArrayList<>();
+    private final transient List<String> tests = new ArrayList<>();
 }

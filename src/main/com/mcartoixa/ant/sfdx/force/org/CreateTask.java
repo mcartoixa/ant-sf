@@ -136,7 +136,6 @@ public class CreateTask extends SfdxTask {
         }
     }
 
-    @SuppressWarnings("PMD.DataflowAnomalyAnalysis")
     @Override
     protected void createArguments() {
         this.params.forEach((p) -> {
