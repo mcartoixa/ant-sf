@@ -22,6 +22,18 @@ IF ERRORLEVEL 1 (
     CALL ECHO SET JAVA_HOME=%%JAVA_HOME%%
 )
 
+:: Salesforce CLI
+SET SF_HOME=%CD%\.tmp\sf-win32-x64
+IF NOT EXIST "%SF_HOME%\bin\sf.cmd" (
+    IF NOT EXIST .tmp MKDIR .tmp
+    "%SystemRoot%\System32\curl.exe" -fsSL -o .tmp\sf-win32-x64.tar.gz https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-win32-x64.tar.gz
+    IF ERRORLEVEL 1 GOTO ERROR_SF
+    IF NOT EXIST "%SF_HOME%" MKDIR "%SF_HOME%"
+    "%SystemRoot%\System32\tar.exe" -xf .tmp\sf-win32-x64.tar.gz --strip-components=1 -C "%SF_HOME%"
+    IF ERRORLEVEL 1 GOTO ERROR_SF
+)
+ECHO SET SF_HOME=%SF_HOME%
+
 IF NOT EXIST "%CD%\.tmp\cloc.exe" (
     IF NOT EXIST .tmp MKDIR .tmp
     powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy ByPass -Command "& { $ErrorActionPreference = 'Stop'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest https://github.com/AlDanial/cloc/releases/download/v$Env:_CLOC_VERSION/cloc-$Env:_CLOC_VERSION.exe -OutFile .tmp\cloc.exe; }"
@@ -98,6 +110,10 @@ GOTO END_ERROR
 
 :ERROR_CLOC
 ECHO [31mCould not install CLOC  %_CLOC_VERSION%[0m 1>&2
+GOTO END_ERROR
+
+:ERROR_SF
+ECHO [31mCould not find the Salesforce CLI[0m 1>&2
 GOTO END_ERROR
 
 :END_ERROR

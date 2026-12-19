@@ -27,6 +27,27 @@ esac
 
 
 
+# Salesforce CLI
+case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64)              _sf_platform=linux-x64 ;;
+    Linux-aarch64|Linux-arm64) _sf_platform=linux-arm64 ;;
+    Darwin-x86_64)             _sf_platform=darwin-x64 ;;
+    Darwin-arm64)              _sf_platform=darwin-arm64 ;;
+    *)                         _sf_platform= ;;
+esac
+if [ -z "$_sf_platform" ]; then
+    error "Could not install the Salesforce CLI: unsupported platform $(uname -s) $(uname -m)"
+else
+    export SF_HOME=$(pwd)/.tmp/sf-$_sf_platform
+    if [ ! -f "$SF_HOME/bin/sf" ]; then
+        wget -nv $_wget_interactive_options -O .tmp/sf-$_sf_platform.tar.gz https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-$_sf_platform.tar.gz \
+            && mkdir -p "$SF_HOME" \
+            && tar -xzf .tmp/sf-$_sf_platform.tar.gz --strip-components=1 -C "$SF_HOME" \
+            || error "Could not install the Salesforce CLI"
+    fi
+    echo \$SF_HOME=$SF_HOME
+fi
+
 if [ ! -f $(pwd)/.tmp/cloc.pl ]; then
     wget -nv $_wget_interactive_options -O .tmp/cloc.pl https://github.com/AlDanial/cloc/releases/download/v$_CLOC_VERSION/cloc-$_CLOC_VERSION.pl
 fi
