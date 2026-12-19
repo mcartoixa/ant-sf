@@ -1,0 +1,101 @@
+{
+  "result":{
+    "createdByName":"Admin User",
+    "numberComponentsTotal":2,
+    "numberTestErrors":0,
+    "ignoreWarnings":false,
+    "lastModifiedDate":"2024-06-12T08:32:13.000Z",
+    "checkOnly":false,
+    "done":true,
+    "completedDate":"2024-06-12T08:32:13.000Z",
+    "numberComponentErrors":2,
+    "numberTestsTotal":0,
+    "createdDate":"2024-06-12T08:32:11.000Z",
+    "createdBy":"005Aa00000AiLZR",
+    "rollbackOnError":true,
+    "numberTestsCompleted":0,
+    "success":false,
+    "runTestsEnabled":false,
+    "files":[
+      {
+        "fullName":"AntSfUtil",
+        "type":"ApexClass",
+        "state":"Failed",
+        "problemType":"Error",
+        "filePath":"C:\\ant-sf\\force-app\\main\\default\\classes\\AntSfUtil.cls",
+        "lineNumber":12,
+        "columnNumber":5,
+        "error":"Variable does not exist: status (12:5)"
+      },
+      {
+        "fullName":"Account-Account Layout",
+        "type":"Layout",
+        "state":"Failed",
+        "problemType":"Error",
+        "filePath":"C:\\ant-sf\\force-app\\main\\default\\layouts\\Account-Account Layout.layout-meta.xml",
+        "error":"In field: field - no CustomField named Account.Status__c found"
+      }
+    ],
+    "details":{
+      "componentFailures":[
+        {
+          "changed":false,
+          "columnNumber":5,
+          "componentType":"ApexClass",
+          "created":false,
+          "createdDate":"2024-06-12T08:32:13.000Z",
+          "deleted":false,
+          "fileName":"classes/AntSfUtil.cls",
+          "fullName":"AntSfUtil",
+          "lineNumber":12,
+          "problem":"Variable does not exist: status",
+          "problemType":"Error",
+          "success":false
+        },
+        {
+          "changed":false,
+          "componentType":"Layout",
+          "created":false,
+          "createdDate":"2024-06-12T08:32:13.000Z",
+          "deleted":false,
+          "fileName":"layouts/Account-Account Layout.layout",
+          "fullName":"Account-Account Layout",
+          "problem":"In field: field - no CustomField named Account.Status__c found",
+          "problemType":"Error",
+          "success":false
+        }
+      ],
+      "runTestResult":{
+        "numFailures":0,
+        "codeCoverageWarnings":[
+          
+        ],
+        "failures":[
+          
+        ],
+        "successes":[
+          
+        ],
+        "numTestsRun":0,
+        "totalTime":0,
+        "flowCoverageWarnings":[
+          
+        ],
+        "codeCoverage":[
+          
+        ],
+        "flowCoverage":[
+          
+        ]
+      }
+    },
+    "numberComponentsDeployed":0,
+    "id":"000000000000000002",
+    "startDate":"2024-06-12T08:32:12.000Z",
+    "status":"Failed"
+  },
+  "warnings":[
+    
+  ],
+  "status":1
+}

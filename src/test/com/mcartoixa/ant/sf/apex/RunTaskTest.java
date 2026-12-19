@@ -16,6 +16,7 @@
 package com.mcartoixa.ant.sf.apex;
 
 import java.io.File;
+import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.BuildFileRule;
 import org.apache.tools.ant.Project;
 import org.junit.Assert;
@@ -72,6 +73,38 @@ public class RunTaskTest {
     public void executeSetPropertiesFromLog() {
         buildRule.executeTarget("execute");
         Assert.assertEquals("Custom id property should be set", "012AW000003VqJxYAK", buildRule.getProject().getProperty("execute.log.id"));
+    }
+
+    @Test
+    public void executeCompileFailureShouldFailWithCommandMessage() {
+        thrown.expect(BuildException.class);
+        thrown.expectMessage("Compilation failed at Ln 3, Col 9");
+        buildRule.executeTarget("execute-compile-failure");
+    }
+
+    @Test
+    public void executeCompileFailureShouldLogCompileProblem() {
+        buildRule.executeTarget("execute-compile-failure-nofailonerror");
+        final String file = new File(buildRule.getProject().getBaseDir(), "testfile").getAbsolutePath();
+        Assert.assertTrue("Log should contain the compile problem", buildRule.getLog().contains(file + ":3:9: executeCompileFailure: Variable does not exist: rt"));
+    }
+
+    @Test
+    public void executeRuntimeFailureShouldLogExceptionMessage() {
+        buildRule.executeTarget("execute-runtime-failure-nofailonerror");
+        final String file = new File(buildRule.getProject().getBaseDir(), "testfile").getAbsolutePath();
+        Assert.assertTrue("Log should contain the exception message", buildRule.getLog().contains(file + ":6:1: executeRuntimeFailure: System.NullPointerException: Attempt to de-reference a null object"));
+    }
+
+    @Test
+    public void executeShouldLogDebugMessagesAtTheirLevel() {
+        buildRule.executeTarget("execute-runtime-failure-nofailonerror");
+        final String log = buildRule.getLog();
+        Assert.assertTrue("Log should contain the error debug message", log.contains("Error message"));
+        Assert.assertTrue("Log should contain the warning debug message", log.contains("Warning message"));
+        Assert.assertTrue("Log should contain the information debug message", log.contains("Information message"));
+        Assert.assertFalse("Log should not contain the debug message", log.contains("Debug message"));
+        Assert.assertFalse("Log should not contain the fine debug message", log.contains("Fine message"));
     }
 
     @Test

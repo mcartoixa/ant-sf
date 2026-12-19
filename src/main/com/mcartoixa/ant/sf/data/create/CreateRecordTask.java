@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 import org.apache.tools.ant.Project;
 import org.apache.tools.ant.taskdefs.Property;
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -41,30 +40,13 @@ public class CreateRecordTask extends SfTask {
             super.doParse(json);
 
             if (json != null) {
-                final JSONObject result = json.getJSONObject("result");
-                if (result != null) {
-                    if (result.getBoolean("success")) {
-                        final String id = result.getString("id");
-                        this.log("Record " + result.getString("id") + " created", Project.MSG_INFO);
-                        final String refProperty = CreateRecordTask.this.getReferenceProperty();
-                        if (refProperty != null && !refProperty.isEmpty()) {
-                            CreateRecordTask.this.getProject().setNewProperty(refProperty, id);
-                        }
-                    } else {
-                        if (json.has("errors")) {
-                            final JSONArray errors = json.getJSONArray("errors");
-                            if (errors != null) {
-                                for (int i = 0; i < errors.length(); i++) {
-                                    final String e = errors.getString(i);
-                                    if (e != null && !e.isEmpty()) {
-                                        this.log(e, Project.MSG_ERR);
-                                        if (CreateRecordTask.this.getFailOnError() && !CreateRecordTask.this.hasErrorMessage()) {
-                                            CreateRecordTask.this.setErrorMessage("The record could not be created.");
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                final JSONObject result = json.optJSONObject("result");
+                if (result != null && result.getBoolean("success")) {
+                    final String id = result.getString("id");
+                    this.log("Record " + result.getString("id") + " created", Project.MSG_INFO);
+                    final String refProperty = CreateRecordTask.this.getReferenceProperty();
+                    if (refProperty != null && !refProperty.isEmpty()) {
+                        CreateRecordTask.this.getProject().setNewProperty(refProperty, id);
                     }
                 }
             }

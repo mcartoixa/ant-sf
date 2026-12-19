@@ -4,6 +4,9 @@
   <condition property="sf-path" value="..\..\sf.cmd" else="../../sf">
     <os family="dos" />
   </condition>
+  <condition property="sf-failure-path" value="..\..\sf-failure.cmd" else="../../sf-failure">
+    <os family="dos" />
+  </condition>
 
   <target name="init">
     <taskdef uri="com.mcartoixa.ant.sf" resource="com/mcartoixa/ant/sf/antlib.xml" classpath="tmp/obj/classes" />
@@ -12,6 +15,18 @@
   <target name="execute" depends="init">
     <sf:data-create-record targetorg="testorganization" sobject="Test" statusproperty="execute.status" resultproperty="execute.result" referenceproperty="execute.reference" executable="${sf-path}">
       <field name="FieldName" value="fieldValue" />
+    </sf:data-create-record>
+  </target>
+
+  <target name="execute-failure" depends="init">
+    <sf:data-create-record targetorg="testorganization" sobject="Account" executable="${sf-failure-path}">
+      <field name="Description" value="No name" />
+    </sf:data-create-record>
+  </target>
+
+  <target name="execute-failure-nofailonerror" depends="init">
+    <sf:data-create-record targetorg="testorganization" sobject="Account" failonerror="false" executable="${sf-failure-path}">
+      <field name="Description" value="No name" />
     </sf:data-create-record>
   </target>
 

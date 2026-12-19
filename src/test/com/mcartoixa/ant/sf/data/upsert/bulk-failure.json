@@ -1,0 +1,50 @@
+{
+  "status": 1,
+  "result": {
+    "records": {
+      "successfulResults": [
+        {
+          "Email": "test@ant-sf.org",
+          "sf__Id": "00000000000000000B",
+          "Id": "00000000000000000B",
+          "sf__Created": "false"
+        }
+      ],
+      "unprocessedRecords": [],
+      "failedResults": [
+        {
+          "sf__Error": "REQUIRED_FIELD_MISSING:Required fields are missing: [Name]:Name --",
+          "sf__Id": "",
+          "Email": "other@ant-sf.org",
+          "Id": ""
+        }
+      ]
+    },
+    "jobInfo": {
+      "lineEnding": "CRLF",
+      "numberRecordsFailed": 1,
+      "externalIdFieldName": "Id",
+      "numberRecordsProcessed": 2,
+      "systemModstamp": "2024-06-12T09:37:00.000+0000",
+      "apiActiveProcessingTime": 34,
+      "concurrencyMode": "Parallel",
+      "retries": 0,
+      "apexProcessingTime": 0,
+      "createdDate": "2024-06-12T09:36:53.000+0000",
+      "apiVersion": 60,
+      "id": "00000000000000000O",
+      "state": "JobComplete",
+      "jobType": "V2Ingest",
+      "totalProcessingTime": 102,
+      "operation": "upsert",
+      "contentType": "CSV",
+      "isPkChunkingSupported": false,
+      "createdById": "00000000000000000J",
+      "object": "Account",
+      "columnDelimiter": "COMMA"
+    }
+  },
+  "warnings": [
+    "Record failures will not be included in JSON output after March 2025, use `sf data bulk results` to get results instead."
+  ]
+}

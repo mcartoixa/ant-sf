@@ -15,6 +15,7 @@
  */
 package com.mcartoixa.ant.sf.data.imp;
 
+import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.BuildFileRule;
 import org.apache.tools.ant.Project;
 import org.junit.Assert;
@@ -71,6 +72,28 @@ public class ImportTreeTaskTest {
     public void executeShouldAddTargetOrgArgument() {
         buildRule.executeTarget("execute");
         Assert.assertTrue("Full log should contain --target-org argument", buildRule.getFullLog().contains("'--target-org'" + System.lineSeparator() + "'testorganization'"));
+    }
+
+    @Test
+    public void executeShouldLogImportedRecords() {
+        buildRule.executeTarget("execute");
+        Assert.assertTrue("Log should contain the number of imported records", buildRule.getLog().contains("Records processed: 2"));
+        Assert.assertTrue("Full log should contain the imported records", buildRule.getFullLog().contains("Object__cRef1 imported (a063N000004OhI7QAK)"));
+    }
+
+    @Test
+    public void executeFailureShouldFailWithCommandMessage() {
+        thrown.expect(BuildException.class);
+        thrown.expectMessage("Data Import failed");
+        buildRule.executeTarget("execute-failure");
+    }
+
+    @Test
+    public void executeFailureShouldLogRecordErrors() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        final String log = buildRule.getLog();
+        Assert.assertTrue("Log should contain the error of the first record", log.contains("Object__cRef1 not imported: Required fields are missing: [Name__c]"));
+        Assert.assertTrue("Log should contain the error of the second record", log.contains("Object__cRef2 not imported: Amount: value not of required type: ten"));
     }
 
     @Test

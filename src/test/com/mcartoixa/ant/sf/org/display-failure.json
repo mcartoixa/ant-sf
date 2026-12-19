@@ -1,0 +1,23 @@
+{
+  "name": "NamedOrgNotFoundError",
+  "message": "No authorization information found for unknownorg.",
+  "exitCode": 1,
+  "actions": [
+    "It looks like you mistyped the username or alias. Did you mean \"testorganization\"?"
+  ],
+  "context": "OrgDisplayCommand",
+  "stack": "NamedOrgNotFoundError: No authorization information found for unknownorg.\n    at AuthInfo.loadDecryptedAuthFromConfig (C:\\ant-sf\\node_modules\\@salesforce\\core\\lib\\org\\authInfo.js:774:43)",
+  "cause": "undefined",
+  "warnings": [
+    "The org list could not be refreshed.",
+    {
+      "message": "The aliases file is outdated.",
+      "actions": [
+        "Run \"sf alias list\" to update it."
+      ]
+    }
+  ],
+  "code": "1",
+  "status": 1,
+  "commandName": "OrgDisplayCommand"
+}

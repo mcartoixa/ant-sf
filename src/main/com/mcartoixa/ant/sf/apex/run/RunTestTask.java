@@ -78,6 +78,7 @@ public class RunTestTask extends SfTask {
                         final JSONObject test = tests.getJSONObject(i);
                         switch (test.getString("Outcome")) {
                             case "Fail":
+                            case "CompileFail":
                                 this.log(
                                         String.format(
                                                 "Testcase: %s:\tFAILED\n%s\n\tat %s\n\n",
@@ -274,7 +275,8 @@ public class RunTestTask extends SfTask {
                 return fileName.equals("test-result-" + getRunId() + "-junit.xml");
             }
         });
-        if (resultFiles.length > 0) {
+        // The directory does not exist when the command failed before running the tests
+        if (resultFiles != null && resultFiles.length > 0) {
             try {
                 if (this.toFile != null) {
                     final FileUtils fu = FileUtils.getFileUtils();

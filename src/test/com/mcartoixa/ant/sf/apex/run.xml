@@ -4,6 +4,12 @@
   <condition property="sf-path" value="..\sf.cmd" else="../sf">
     <os family="dos" />
   </condition>
+  <condition property="sf-failure-path" value="..\sf-failure.cmd" else="../sf-failure">
+    <os family="dos" />
+  </condition>
+  <condition property="sf-exception-path" value="..\sf-exception.cmd" else="../sf-exception">
+    <os family="dos" />
+  </condition>
 
   <target name="init">
     <taskdef uri="com.mcartoixa.ant.sf" resource="com/mcartoixa/ant/sf/antlib.xml" classpath="tmp/obj/classes" />
@@ -11,6 +17,18 @@
 
   <target name="execute" depends="init">
     <sf:apex-run file="testfile" targetorg="testorganization" statusproperty="execute.status" resultproperty="execute.result" logproperty="execute.log" executable="${sf-path}" />
+  </target>
+
+  <target name="execute-compile-failure" depends="init">
+    <sf:apex-run file="testfile" targetorg="testorganization" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-compile-failure-nofailonerror" depends="init">
+    <sf:apex-run file="testfile" targetorg="testorganization" failonerror="false" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-runtime-failure-nofailonerror" depends="init">
+    <sf:apex-run file="testfile" targetorg="testorganization" failonerror="false" logproperty="execute.log" executable="${sf-exception-path}" />
   </target>
 
   <target name="execute-quiet" depends="init">

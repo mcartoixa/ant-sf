@@ -1,0 +1,12 @@
+{
+  "name": "REQUIRED_FIELD_MISSING",
+  "message": "Required fields are missing: [Name]",
+  "exitCode": 1,
+  "context": "Create",
+  "stack": "REQUIRED_FIELD_MISSING: Required fields are missing: [Name]\n    at HttpApi.getError (C:\\ant-sf\\node_modules\\@jsforce\\jsforce-node\\lib\\http-api.js:327:16)",
+  "cause": "undefined",
+  "warnings": [],
+  "code": "1",
+  "status": 1,
+  "commandName": "Create"
+}

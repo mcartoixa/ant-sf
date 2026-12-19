@@ -15,6 +15,7 @@
  */
 package com.mcartoixa.ant.sf.data.upsert;
 
+import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.BuildFileRule;
 import org.apache.tools.ant.Project;
 import org.junit.Assert;
@@ -65,6 +66,43 @@ public class UpsertBulkTaskTest {
     public void executeShouldTraceFailedResult() {
         buildRule.executeTarget("execute");
         Assert.assertTrue("Full log should contain 'MALFORMED_ID:Id in upsert is not valid:--'", buildRule.getLog().contains("MALFORMED_ID:Id in upsert is not valid:--"));
+    }
+
+    @Test
+    public void executeShouldSetReferencesProperties() {
+        buildRule.executeTarget("execute-references");
+        Assert.assertEquals("References properties should be set", "00000000000000000B", buildRule.getProject().getProperty("execute.references.accountref0"));
+    }
+
+    @Test
+    public void executeShouldLogProcessedRecords() {
+        buildRule.executeTarget("execute");
+        Assert.assertTrue("Log should contain the number of processed records", buildRule.getLog().contains("Account records processed: 2"));
+    }
+
+    @Test
+    public void executeFailureShouldFailWithFailedRecords() {
+        thrown.expect(BuildException.class);
+        thrown.expectMessage("1 Account record(s) failed");
+        buildRule.executeTarget("execute-failure");
+    }
+
+    @Test
+    public void executeFailureWithoutFailOnErrorShouldSetStatusProperty() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        Assert.assertEquals("Status property should be set", "1", buildRule.getProject().getProperty("execute.status"));
+    }
+
+    @Test
+    public void executeFailureShouldLogFailedRecords() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        Assert.assertTrue("Log should contain the error of the failed record", buildRule.getLog().contains("REQUIRED_FIELD_MISSING:Required fields are missing: [Name]:Name --"));
+    }
+
+    @Test
+    public void executeFailureShouldLogWarnings() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        Assert.assertTrue("Log should contain the warning", buildRule.getLog().contains("Record failures will not be included in JSON output after March 2025"));
     }
 
     @Test

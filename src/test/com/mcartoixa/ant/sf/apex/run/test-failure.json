@@ -1,0 +1,76 @@
+{
+  "status": 100,
+  "result": {
+    "summary": {
+      "failRate": "67%",
+      "failing": 2,
+      "hostname": "https://ant-sf.my.salesforce.com/",
+      "orgId": "00DAW000000AAAAAAA",
+      "outcome": "Failed",
+      "passRate": "33%",
+      "passing": 1,
+      "skipped": 0,
+      "testRunId": "707AW00000FGHIJ",
+      "testStartTime": "Wed Jun 12 2024 10:59:06 AM",
+      "testsRan": 3,
+      "userId": "005AW00000AiC1V",
+      "username": "test@ant-sf.org",
+      "commandTime": "1350 ms",
+      "testExecutionTime": "112 ms",
+      "testTotalTime": "112 ms",
+      "orgWideCoverage": "75%",
+      "testRunCoverage": "88%"
+    },
+    "tests": [
+      {
+        "Id": "07MAW00000FGHIJ",
+        "QueueItemId": "709AW00000FGHIJ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707AW00000FGHIJ",
+        "MethodName": "testStatus",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pAW00000ABCDE",
+          "Name": "AntSfUtilTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 35,
+        "FullName": "AntSfUtilTest.testStatus"
+      },
+      {
+        "Id": "07MAW00000KLMNO",
+        "QueueItemId": "709AW00000FGHIJ",
+        "StackTrace": "Class.AntSfUtilTest.testName: line 18, column 1",
+        "Message": "System.AssertException: Assertion Failed: Expected: Ant, Actual: null",
+        "AsyncApexJobId": "707AW00000FGHIJ",
+        "MethodName": "testName",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pAW00000ABCDE",
+          "Name": "AntSfUtilTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 42,
+        "FullName": "AntSfUtilTest.testName"
+      },
+      {
+        "Id": "07MAW00000PQRST",
+        "QueueItemId": "709AW00000KLMNO",
+        "StackTrace": null,
+        "Message": "Dependent class is invalid and needs recompilation:\n Class AntSfStatus : Variable does not exist: status",
+        "AsyncApexJobId": "707AW00000FGHIJ",
+        "MethodName": "testStatus",
+        "Outcome": "CompileFail",
+        "ApexClass": {
+          "Id": "01pAW00000KLMNO",
+          "Name": "AntSfStatusTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 0,
+        "FullName": "AntSfStatusTest.testStatus"
+      }
+    ]
+  },
+  "warnings": []
+}

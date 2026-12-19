@@ -1,22 +1,33 @@
 #!/bin/bash
-# Simulates the Salesforce CLI by outputting a json file corresponding to the supplied command parameter.
-# For instance sf org list  will output the content of org\list.json
+# Simulates the Salesforce CLI by outputting a json file corresponding to the supplied command parameters.
+# For instance sf org list  will output the content of org/list.json
+# The longest matching command is used: sf org list metadata-types  will output the content of org/list/metadata-types.json
+# When _SF_VARIANT is set (cf. sf-failure), the variant file is used instead: org/list-failure.json
+# The exit code is the top-level status in the json file, as with the real CLI.
 
 _CURRENT_DIR="$( cd "$( dirname "$0" )" && pwd )"
-_COMMAND_PARAMETER=$1
 _RESULT_FILE_PATH=$_CURRENT_DIR
+_RESULT_FILE=
+_SUFFIX=
+if [ -n "$_SF_VARIANT" ]; then _SUFFIX=-${_SF_VARIANT#sf-}; fi
 
-while [ $# -ge 1 ] && [ ! -f $_RESULT_FILE_PATH.json ]
+while [ $# -ge 1 ]
 do
     if [ "$1" == "import" ]; then
         _ARG=imp
     elif [ "$1" == "package" ]; then
-        _ARG=pkg;
+        _ARG=pkg
     else
         _ARG=$1
     fi
     _RESULT_FILE_PATH=$_RESULT_FILE_PATH/$_ARG
+    if [ -f "$_RESULT_FILE_PATH$_SUFFIX.json" ]; then _RESULT_FILE=$_RESULT_FILE_PATH$_SUFFIX.json; fi
+    if [ ! -d "$_RESULT_FILE_PATH" ]; then break; fi
     shift
 done
 
-if [ -f $_RESULT_FILE_PATH.json ]; then cat $_RESULT_FILE_PATH.json; fi
+if [ -n "$_RESULT_FILE" ]; then
+    cat "$_RESULT_FILE"
+    _EXIT_CODE=$(grep -E '^  "status": *[0-9]+' "$_RESULT_FILE" | grep -oE '[0-9]+' | head -n 1)
+    exit ${_EXIT_CODE:-0}
+fi

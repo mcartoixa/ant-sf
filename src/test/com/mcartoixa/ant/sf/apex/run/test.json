@@ -1,0 +1,72 @@
+{
+  "status": 0,
+  "result": {
+    "summary": {
+      "failRate": "0%",
+      "failing": 0,
+      "hostname": "https://ant-sf.my.salesforce.com/",
+      "orgId": "00DAW000000AAAAAAA",
+      "outcome": "Passed",
+      "passRate": "100%",
+      "passing": 1,
+      "skipped": 0,
+      "testRunId": "707AW00000ABCDE",
+      "testStartTime": "Wed Jun 12 2024 10:59:06 AM",
+      "testsRan": 1,
+      "userId": "005AW00000AiC1V",
+      "username": "test@ant-sf.org",
+      "commandTime": "1210 ms",
+      "testExecutionTime": "35 ms",
+      "testTotalTime": "35 ms",
+      "orgWideCoverage": "75%",
+      "testRunCoverage": "88%"
+    },
+    "tests": [
+      {
+        "Id": "07MAW00000ABCDE",
+        "QueueItemId": "709AW00000ABCDE",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707AW00000ABCDE",
+        "MethodName": "testStatus",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pAW00000ABCDE",
+          "Name": "AntSfUtilTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 35,
+        "FullName": "AntSfUtilTest.testStatus"
+      }
+    ],
+    "coverage": {
+      "coverage": [
+        {
+          "id": "01pAW00000FGHIJ",
+          "name": "AntSfUtil",
+          "totalLines": 8,
+          "lines": {
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "12": 0
+          },
+          "totalCovered": 7,
+          "coveredPercent": 88
+        }
+      ],
+      "records": [],
+      "summary": {
+        "totalLines": 8,
+        "coveredLines": 7,
+        "orgWideCoverage": "75%",
+        "testRunCoverage": "88%"
+      }
+    }
+  },
+  "warnings": []
+}

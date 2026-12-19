@@ -1,0 +1,26 @@
+{
+  "name": "SfError",
+  "message": "Data Import failed",
+  "exitCode": 1,
+  "context": "Import",
+  "data": [
+    {
+      "referenceId": "Object__cRef1",
+      "StatusCode": "REQUIRED_FIELD_MISSING",
+      "Message": "Required fields are missing: [Name__c]",
+      "fields": "Name__c"
+    },
+    {
+      "referenceId": "Object__cRef2",
+      "StatusCode": "INVALID_TYPE_ON_FIELD_IN_RECORD",
+      "Message": "Amount: value not of required type: ten",
+      "fields": "Amount__c"
+    }
+  ],
+  "stack": "SfError: Data Import failed\n    at Import.run (C:\\ant-sf\\node_modules\\@salesforce\\plugin-data\\lib\\commands\\data\\import\\tree.js:112:36)",
+  "cause": "undefined",
+  "warnings": [],
+  "code": "1",
+  "status": 1,
+  "commandName": "Import"
+}

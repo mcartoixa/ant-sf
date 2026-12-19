@@ -98,24 +98,31 @@ public abstract class SfTask extends Task {
             final JSONArray warnings = json.optJSONArray("warnings");
             if (warnings != null) {
                 for (int i = 0; i < warnings.length(); i++) {
-                    final String w = warnings.getString(i);
-                    if (w != null && !w.isEmpty()) {
-                        this.log(w, Project.MSG_WARN);
+                    // Warnings can either be strings or structured messages
+                    final JSONObject w = warnings.optJSONObject(i);
+                    if (w == null) {
+                        this.logMessage(warnings.optString(i), null, Project.MSG_WARN);
+                    } else {
+                        this.logMessage(w.optString("message"), w.optJSONArray("actions"), Project.MSG_WARN);
                     }
                 }
             }
 
             final String message = json.optString("message");
-            if (message != null && !message.isEmpty()) {
-                this.log(message, status > 0 ? Project.MSG_ERR : Project.MSG_INFO);
-                if (status > 0 && SfTask.this.getFailOnError()) {
-                    SfTask.this.setErrorMessage(message);
-                }
+            this.logMessage(message, json.optJSONArray("actions"), status > 0 ? Project.MSG_ERR : Project.MSG_INFO);
+            if (!message.isEmpty() && status > 0 && SfTask.this.getFailOnError()) {
+                SfTask.this.setErrorMessage(message);
             }
+        }
 
-            final String action = json.optString("action");
-            if (action != null && !action.isEmpty()) {
-                this.log(action, Project.MSG_INFO);
+        private void logMessage(final String message, final JSONArray actions, final int level) {
+            if (message != null && !message.isEmpty()) {
+                this.log(message, level);
+            }
+            if (actions != null) {
+                for (int i = 0; i < actions.length(); i++) {
+                    this.log(actions.optString(i), level);
+                }
             }
         }
 

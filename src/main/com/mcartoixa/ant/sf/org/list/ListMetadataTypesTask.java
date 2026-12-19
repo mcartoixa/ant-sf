@@ -15,36 +15,14 @@
  */
 package com.mcartoixa.ant.sf.org.list;
 
-import com.mcartoixa.ant.sf.ISfJsonParser;
 import com.mcartoixa.ant.sf.SfTask;
 import java.io.File;
-import org.apache.tools.ant.Project;
 
 /**
  *
  * @author Mathieu Cartoixa
  */
 public class ListMetadataTypesTask extends SfTask {
-
-    /* default */ class JsonParser extends SfTask.JsonParser {
-
-        /* default */ JsonParser() {
-            super();
-        }
-
-        @Override
-        protected void handleValue(final String property, final String key, final String value) {
-            super.handleValue(property, key, value);
-
-            switch (key) {
-                case "message":
-                    this.log(value, Project.MSG_INFO);
-                    break;
-                default:
-                    break;
-            }
-        }
-    }
 
     public ListMetadataTypesTask() {
         super();
@@ -67,10 +45,5 @@ public class ListMetadataTypesTask extends SfTask {
     @Override
     protected String[] getCommand() {
         return new String[] { "org", "list", "metadata-types" };
-    }
-
-    @Override
-    protected ISfJsonParser getParser() {
-        return new ListMetadataTypesTask.JsonParser();
     }
 }

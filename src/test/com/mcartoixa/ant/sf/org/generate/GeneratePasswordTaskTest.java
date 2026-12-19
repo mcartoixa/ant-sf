@@ -86,6 +86,27 @@ public class GeneratePasswordTaskTest {
     }
 
     @Test
+    public void executeShouldSetReferencesProperty() {
+        buildRule.executeTarget("execute");
+        Assert.assertEquals("References property should be set", ")off4jyiFtlqv", buildRule.getProject().getProperty("execute.references"));
+    }
+
+    @Test
+    public void executeForSeveralUsersShouldSetReferencesProperties() {
+        buildRule.executeTarget("execute-multiple");
+        Assert.assertEquals("References property should be set for the first user", ")off4jyiFtlqv", buildRule.getProject().getProperty("execute.references.password0"));
+        Assert.assertEquals("References property should be set for the second user", "x1kfgmhs]Hmz", buildRule.getProject().getProperty("execute.references.password1"));
+    }
+
+    @Test
+    public void executeForSeveralUsersShouldLogUsernames() {
+        buildRule.executeTarget("execute-multiple");
+        final String log = buildRule.getLog();
+        Assert.assertTrue("First username should be logged", log.contains("Password generated for user test@ant-sf.org"));
+        Assert.assertTrue("Second username should be logged", log.contains("Password generated for user other@ant-sf.org"));
+    }
+
+    @Test
     public void executeQuietShouldHaveNoOutput() {
         buildRule.executeTarget("execute-quiet");
         Assert.assertTrue("Log should be empty", buildRule.getLog().isEmpty());

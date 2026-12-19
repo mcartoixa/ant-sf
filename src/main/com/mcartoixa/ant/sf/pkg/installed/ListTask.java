@@ -37,7 +37,7 @@ public class ListTask extends SfTask {
             super.handleValue(property, key, value);
 
             if (!ListTask.this.getQuiet()) {
-                if ("SubscriberPackageName".equals(key)) {
+                if ("subscriberpackagename".equals(key)) {
                     this.log("Package " + value + " is installed", Project.MSG_INFO);
                 }
             }

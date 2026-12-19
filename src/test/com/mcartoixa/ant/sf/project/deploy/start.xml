@@ -3,6 +3,9 @@
   <condition property="sf-path" value="..\..\sf.cmd" else="../../sf">
     <os family="dos" />
   </condition>
+  <condition property="sf-failure-path" value="..\..\sf-failure.cmd" else="../../sf-failure">
+    <os family="dos" />
+  </condition>
 
   <target name="init">
     <taskdef uri="com.mcartoixa.ant.sf" resource="com/mcartoixa/ant/sf/antlib.xml" classpath="tmp/obj/classes" />
@@ -29,6 +32,14 @@
       <metadatadir path="mdapi" />
       <metadatadir path="other-mdapi" />
     </sf:project-deploy-start>
+  </target>
+
+  <target name="execute-failure" depends="init">
+    <sf:project-deploy-start targetorg="testorganization" sourcedir="C:\ant-sf" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-failure-nofailonerror" depends="init">
+    <sf:project-deploy-start targetorg="testorganization" sourcedir="C:\ant-sf" failonerror="false" statusproperty="execute.status" executable="${sf-failure-path}" />
   </target>
 
   <target name="execute-quiet" depends="init">

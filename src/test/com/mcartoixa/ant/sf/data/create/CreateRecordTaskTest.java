@@ -15,6 +15,7 @@
  */
 package com.mcartoixa.ant.sf.data.create;
 
+import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.BuildFileRule;
 import org.apache.tools.ant.Project;
 import org.junit.Assert;
@@ -72,6 +73,27 @@ public class CreateRecordTaskTest {
     public void executeShouldSetReferenceProperty() {
         buildRule.executeTarget("execute");
         Assert.assertEquals("Reference property should be set", "000000000000000000", buildRule.getProject().getProperty("execute.reference"));
+    }
+
+    @Test
+    public void executeShouldLogCreatedRecord() {
+        buildRule.executeTarget("execute");
+        Assert.assertTrue("Log should contain the created record", buildRule.getLog().contains("Record 000000000000000000 created"));
+    }
+
+    @Test
+    public void executeFailureShouldFailWithCommandMessage() {
+        thrown.expect(BuildException.class);
+        thrown.expectMessage("Required fields are missing: [Name]");
+        buildRule.executeTarget("execute-failure");
+    }
+
+    @Test
+    public void executeFailureShouldOnlyLogCommandMessage() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        final String log = buildRule.getLog();
+        Assert.assertTrue("Log should contain the error message", log.contains("Required fields are missing: [Name]"));
+        Assert.assertFalse("Log should not contain JSON parsing errors", log.contains("JSONObject"));
     }
 
     @Test

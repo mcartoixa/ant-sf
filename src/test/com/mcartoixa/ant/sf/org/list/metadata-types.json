@@ -1,0 +1,30 @@
+{
+  "status": 0,
+  "result": {
+    "metadataObjects": [
+      {
+        "childXmlNames": [],
+        "directoryName": "classes",
+        "inFolder": false,
+        "metaFile": true,
+        "suffix": "cls",
+        "xmlName": "ApexClass"
+      },
+      {
+        "childXmlNames": [
+          "CustomField",
+          "ValidationRule"
+        ],
+        "directoryName": "objects",
+        "inFolder": false,
+        "metaFile": false,
+        "suffix": "object",
+        "xmlName": "CustomObject"
+      }
+    ],
+    "organizationNamespace": "",
+    "partialSaveAllowed": true,
+    "testRequired": false
+  },
+  "warnings": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "executeCompileFailure",
+  "message": "Compilation failed at Ln 3, Col 9 with the error:\n\nVariable does not exist: rt",
+  "exitCode": 1,
+  "context": "Run",
+  "data": {
+    "success": false,
+    "compiled": false,
+    "compileProblem": "Variable does not exist: rt",
+    "exceptionMessage": "",
+    "exceptionStackTrace": "",
+    "line": 3,
+    "column": 9
+  },
+  "stack": "executeCompileFailure: Compilation failed at Ln 3, Col 9 with the error:\n\nVariable does not exist: rt\n    at Run.run (C:\\ant-sf\\node_modules\\@salesforce\\plugin-apex\\lib\\commands\\apex\\run.js:107:25)",
+  "cause": "undefined",
+  "warnings": [],
+  "code": "1",
+  "status": 1,
+  "commandName": "Run"
+}

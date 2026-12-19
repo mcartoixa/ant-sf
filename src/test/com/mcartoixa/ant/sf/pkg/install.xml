@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="InstallTaskTest" basedir="." xmlns:sf="com.mcartoixa.ant.sf">
+  <condition property="sf-path" value="..\sf.cmd" else="../sf">
+    <os family="dos" />
+  </condition>
+  <condition property="sf-failure-path" value="..\sf-failure.cmd" else="../sf-failure">
+    <os family="dos" />
+  </condition>
+
+  <target name="init">
+    <taskdef uri="com.mcartoixa.ant.sf" resource="com/mcartoixa/ant/sf/antlib.xml" classpath="tmp/obj/classes" />
+  </target>
+
+  <target name="execute" depends="init">
+    <sf:package-install package="Ant SF Utilities@1.2.0-1" installationkey="testkey" publishwait="5" wait="10" targetorg="testorganization" statusproperty="execute.status" resultproperty="execute.result" executable="${sf-path}" />
+  </target>
+
+  <target name="execute-failure" depends="init">
+    <sf:package-install package="04tAW00000ABCDE" targetorg="testorganization" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-quiet" depends="init">
+    <sf:package-install package="04tAW00000ABCDE" quiet="true" executable="${sf-path}" />
+  </target>
+</project>

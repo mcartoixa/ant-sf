@@ -1,0 +1,12 @@
+{
+  "name": "PackageInstallError",
+  "message": "Encountered errors installing the package! Installation errors: \n1) (AntSfUtil) Dependent class is invalid and needs recompilation",
+  "exitCode": 1,
+  "context": "Install",
+  "stack": "PackageInstallError: Encountered errors installing the package! Installation errors: \n1) (AntSfUtil) Dependent class is invalid and needs recompilation\n    at Report.parseStatus (C:\\ant-sf\\node_modules\\@salesforce\\plugin-packaging\\lib\\commands\\package\\install\\report.js:60:30)",
+  "cause": "undefined",
+  "warnings": [],
+  "code": "1",
+  "status": 1,
+  "commandName": "Install"
+}

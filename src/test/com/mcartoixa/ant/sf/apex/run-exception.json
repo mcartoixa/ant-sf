@@ -1,0 +1,22 @@
+{
+  "name": "executeRuntimeFailure",
+  "message": "Execution failed at this code:\n\nSystem.NullPointerException: Attempt to de-reference a null object",
+  "exitCode": 1,
+  "context": "Run",
+  "data": {
+    "success": false,
+    "compiled": true,
+    "compileProblem": "",
+    "exceptionMessage": "System.NullPointerException: Attempt to de-reference a null object",
+    "exceptionStackTrace": "AnonymousBlock: line 6, column 1",
+    "line": 6,
+    "column": 1,
+    "logs": "60.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: System.debug(LoggingLevel.ERROR, 'Error message');\nExecute Anonymous: System.debug(LoggingLevel.WARN, 'Warning message');\nExecute Anonymous: System.debug(LoggingLevel.INFO, 'Information message');\nExecute Anonymous: System.debug(LoggingLevel.DEBUG, 'Debug message');\nExecute Anonymous: System.debug(LoggingLevel.FINE, 'Fine message');\nExecute Anonymous: String s; s.length();\n10:59:06.37 (37598997)|USER_INFO|[EXTERNAL]|005AW00000AiC1V|test@ant-sf.org|(GMT+02:00) Central European Summer Time (Europe/Paris)|GMT+02:00\n10:59:06.37 (37636383)|EXECUTION_STARTED\n10:59:06.37 (37659614)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n10:59:06.37 (45927630)|USER_DEBUG|[1]|ERROR|Error message\n10:59:06.37 (45927631)|USER_DEBUG|[2]|WARN|Warning message\n10:59:06.37 (45927632)|USER_DEBUG|[3]|INFO|Information message\n10:59:06.37 (45927633)|USER_DEBUG|[4]|DEBUG|Debug message\n10:59:06.37 (45927634)|USER_DEBUG|[5]|FINE|Fine message\n10:59:06.37 (45927635)|FATAL_ERROR|System.NullPointerException: Attempt to de-reference a null object\n\nAnonymousBlock: line 6, column 1\n10:59:06.37 (46188811)|CODE_UNIT_FINISHED|execute_anonymous_apex\n10:59:06.37 (46200259)|EXECUTION_FINISHED\n"
+  },
+  "stack": "executeRuntimeFailure: Execution failed at this code:\n\nSystem.NullPointerException: Attempt to de-reference a null object\n    at Run.run (C:\\ant-sf\\node_modules\\@salesforce\\plugin-apex\\lib\\commands\\apex\\run.js:107:25)",
+  "cause": "undefined",
+  "warnings": [],
+  "code": "1",
+  "status": 1,
+  "commandName": "Run"
+}

@@ -3,6 +3,9 @@
   <condition property="sf-path" value="..\..\sf.cmd" else="../../sf">
     <os family="dos" />
   </condition>
+  <condition property="sf-failure-path" value="..\..\sf-failure.cmd" else="../../sf-failure">
+    <os family="dos" />
+  </condition>
 
   <target name="init">
     <taskdef uri="com.mcartoixa.ant.sf" resource="com/mcartoixa/ant/sf/antlib.xml" classpath="tmp/obj/classes" />
@@ -11,6 +14,18 @@
 
   <target name="execute" depends="init">
     <sf:data-upsert-bulk targetorg="testorganization" sobject="Account" file="Accounts.csv" externalid="Id" statusproperty="execute.status" resultproperty="execute.result" executable="${sf-path}" />
+  </target>
+
+  <target name="execute-references" depends="init">
+    <sf:data-upsert-bulk targetorg="testorganization" sobject="Account" file="Accounts.csv" externalid="Id" referencesproperty="execute.references" executable="${sf-path}" />
+  </target>
+
+  <target name="execute-failure" depends="init">
+    <sf:data-upsert-bulk targetorg="testorganization" sobject="Account" file="Accounts.csv" externalid="Id" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-failure-nofailonerror" depends="init">
+    <sf:data-upsert-bulk targetorg="testorganization" sobject="Account" file="Accounts.csv" externalid="Id" failonerror="false" statusproperty="execute.status" executable="${sf-failure-path}" />
   </target>
 
   <target name="execute-quiet" depends="init">

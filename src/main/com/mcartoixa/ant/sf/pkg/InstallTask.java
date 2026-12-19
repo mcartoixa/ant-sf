@@ -19,7 +19,6 @@ import com.mcartoixa.ant.sf.ISfJsonParser;
 import com.mcartoixa.ant.sf.SfTask;
 import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.Project;
-import org.apache.tools.ant.types.Commandline;
 
 /**
  *
@@ -84,15 +83,15 @@ public class InstallTask extends SfTask {
         this.packageId = id;
 
         if (id != null && !id.isEmpty()) {
-            final Commandline.Argument arg = getCommandline().createArgument();
-            arg.setLine("--package " + id);
+            getCommandline().createArgument().setValue("--package");
+            getCommandline().createArgument().setValue(id);
         }
     }
 
     public void setPublishWait(final int timeout) {
         if (timeout > 0) {
-            final Commandline.Argument arg = getCommandline().createArgument();
-            arg.setLine("--publish-wait " + Integer.toString(timeout));
+            getCommandline().createArgument().setValue("--publish-wait");
+            getCommandline().createArgument().setValue(Integer.toString(timeout));
         }
     }
 

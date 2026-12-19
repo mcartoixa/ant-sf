@@ -42,7 +42,6 @@ public class StartTask extends SfTask {
             super();
         }
 
-        @SuppressWarnings({"PMD.CognitiveComplexity", "PMD.NPathComplexity"})
         @Override
         protected void doParse(final JSONObject json) {
             if (!StartTask.this.getQuiet()) {
@@ -97,73 +96,7 @@ public class StartTask extends SfTask {
                 }
             }
 
-            final JSONArray result = json.optJSONArray("result");
-            if (result != null) {
-                for (int i = 0; i < result.length(); i++) {
-                    final Object value = result.get(i);
-                    if (value instanceof JSONObject) {
-                        final JSONObject object = (JSONObject) value;
-                        final String filePath = object.optString("filePath");
-                        if (null == filePath || filePath.isEmpty() || "N/A".equals(filePath)) {
-                            this.log(object.getString("error"), Project.MSG_ERR);
-                        } else {
-                            final String lineNumber = object.optString("lineNumber");
-                            final String message = String.format(
-                                    "%s:%s: %s error: %s",
-                                    new File(filePath).getAbsolutePath(),
-                                    lineNumber == null || lineNumber.isEmpty() ? "0" : lineNumber,
-                                    object.getString("type"),
-                                    object.getString("error")
-                            );
-                            this.log(message, Project.MSG_ERR);
-                        }
-                    }
-                }
-            }
-
-            final JSONObject success = json.optJSONObject("result");
-            if (success != null) {
-                final JSONArray deployedSource = success.optJSONArray("deployedSource");
-                if (deployedSource != null) {
-                    for (int i = 0; i < deployedSource.length(); i++) {
-                        final Object value = deployedSource.get(i);
-                        if (value instanceof JSONObject) {
-                            final JSONObject object = (JSONObject) value;
-                            final String message = String.format(
-                                    "%s %s %s",
-                                    object.getString("state"),
-                                    object.getString("type"),
-                                    object.getString("fullName")
-                            );
-                            this.log(message, Project.MSG_INFO);
-                        }
-                    }
-                }
-            }
-
             super.doParse(json);
-        }
-
-        @Override
-        protected void handleValue(final String property, final String key, final String value) {
-            super.handleValue(property, key, value);
-
-            if (!StartTask.this.getQuiet()) {
-                switch (key) {
-                    case "numberComponentsDeployed":
-                        if (!"0".equals(value)) {
-                            this.log("Components deployed: " + value + ".", Project.MSG_INFO);
-                        }
-                        break;
-                    case "numberComponentErrors":
-                        if (!"0".equals(value)) {
-                            this.log("Components in error: " + value + ".", Project.MSG_INFO);
-                        }
-                        break;
-                    default:
-                        break;
-                }
-            }
         }
     }
 

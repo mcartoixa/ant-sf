@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="RunTestTaskTest" basedir="." xmlns:sf="com.mcartoixa.ant.sf">
+  <condition property="sf-path" value="..\..\sf.cmd" else="../../sf">
+    <os family="dos" />
+  </condition>
+  <condition property="sf-failure-path" value="..\..\sf-failure.cmd" else="../../sf-failure">
+    <os family="dos" />
+  </condition>
+
+  <target name="init">
+    <taskdef uri="com.mcartoixa.ant.sf" resource="com/mcartoixa/ant/sf/antlib.xml" classpath="tmp/obj/classes" />
+  </target>
+
+  <target name="execute" depends="init">
+    <sf:apex-run-test targetorg="testorganization" testlevel="RunSpecifiedTests" synchronous="true" wait="10" todir="results" tofile="${execute.tofile}" statusproperty="execute.status" resultproperty="execute.result" executable="${sf-path}">
+      <class>AntSfUtilTest</class>
+      <class>AntSfStatusTest</class>
+      <report format="noframes" todir="${execute.reportdir}" />
+    </sf:apex-run-test>
+  </target>
+
+  <target name="execute-suites" depends="init">
+    <sf:apex-run-test todir="results" executable="${sf-path}">
+      <suite>AntSfSuite</suite>
+      <suite>AntSfOtherSuite</suite>
+    </sf:apex-run-test>
+  </target>
+
+  <target name="execute-tests" depends="init">
+    <sf:apex-run-test todir="results" executable="${sf-path}">
+      <test>AntSfUtilTest.testStatus</test>
+      <test>AntSfStatusTest.testStatus</test>
+    </sf:apex-run-test>
+  </target>
+
+  <target name="execute-classes-and-suites" depends="init">
+    <sf:apex-run-test todir="results" executable="${sf-path}">
+      <class>AntSfUtilTest</class>
+      <suite>AntSfSuite</suite>
+    </sf:apex-run-test>
+  </target>
+
+  <target name="execute-without-todir" depends="init">
+    <sf:apex-run-test executable="${sf-path}" />
+  </target>
+
+  <target name="execute-failure" depends="init">
+    <sf:apex-run-test todir="results" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-failure-nofailonerror" depends="init">
+    <sf:apex-run-test todir="results" failonerror="false" statusproperty="execute.status" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-failure-missing-todir" depends="init">
+    <sf:apex-run-test todir="missing-results" executable="${sf-failure-path}" />
+  </target>
+
+  <target name="execute-quiet" depends="init">
+    <sf:apex-run-test todir="results" quiet="true" executable="${sf-path}" />
+  </target>
+</project>

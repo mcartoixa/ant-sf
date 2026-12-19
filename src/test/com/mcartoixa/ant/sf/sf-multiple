@@ -1,0 +1,5 @@
+#!/bin/bash
+# Simulates a Salesforce CLI that returns several results: outputs the json file with the variant suffix named after this script (cf. sf).
+
+export _SF_VARIANT=$(basename "$0")
+exec "$(dirname "$0")/sf" "$@"

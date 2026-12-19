@@ -94,6 +94,43 @@ public class StartTaskTest {
     }
 
     @Test
+    public void executeFailureShouldFail() {
+        thrown.expect(BuildException.class);
+        thrown.expectMessage("returned 1");
+        buildRule.executeTarget("execute-failure");
+    }
+
+    @Test
+    public void executeFailureWithoutFailOnErrorShouldSetStatusProperty() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        Assert.assertEquals("Status property should be set", "1", buildRule.getProject().getProperty("execute.status"));
+    }
+
+    @Test
+    public void executeFailureShouldLogFailedComponentsWithLineNumber() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        Assert.assertTrue("Log should contain the failed component with its line number", buildRule.getLog().contains("AntSfUtil.cls:12: ApexClass Error: Variable does not exist: status (12:5)"));
+    }
+
+    @Test
+    public void executeFailureShouldLogFailedComponentsWithoutLineNumber() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        Assert.assertTrue("Log should contain the failed component", buildRule.getLog().contains("Account-Account Layout.layout-meta.xml:0: Layout Error: In field: field - no CustomField named Account.Status__c found"));
+    }
+
+    @Test
+    public void executeFailureShouldLogSummary() {
+        buildRule.executeTarget("execute-failure-nofailonerror");
+        Assert.assertTrue("Log should contain the summary", buildRule.getLog().contains("Components deployed: 0, Failed: 2"));
+    }
+
+    @Test
+    public void executeShouldLogChangedComponentsInVerboseMode() {
+        buildRule.executeTarget("execute");
+        Assert.assertTrue("Full log should contain the changed components", buildRule.getFullLog().contains("Changed ApexClass AntSfUtil"));
+    }
+
+    @Test
     public void executeQuietShouldHaveNoOutput() {
         buildRule.executeTarget("execute-quiet");
         Assert.assertTrue("Log should be empty", buildRule.getLog().isEmpty());

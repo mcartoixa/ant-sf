@@ -1,0 +1,26 @@
+{
+  "status": 0,
+  "result": [
+    {
+      "Id": "0A3AW00000ABCDE",
+      "SubscriberPackageId": "033AW00000ABCDE",
+      "SubscriberPackageName": "Ant SF Utilities",
+      "SubscriberPackageNamespace": "antsf",
+      "SubscriberPackageVersionId": "04tAW00000ABCDE",
+      "SubscriberPackageVersionName": "Summer '24",
+      "SubscriberPackageVersionNumber": "1.2.0.1",
+      "VersionSettings": "namespace"
+    },
+    {
+      "Id": "0A3AW00000FGHIJ",
+      "SubscriberPackageId": "033AW00000FGHIJ",
+      "SubscriberPackageName": "Ant SF Status",
+      "SubscriberPackageNamespace": null,
+      "SubscriberPackageVersionId": "04tAW00000FGHIJ",
+      "SubscriberPackageVersionName": "ver 0.1",
+      "SubscriberPackageVersionNumber": "0.1.0.3",
+      "VersionSettings": ""
+    }
+  ],
+  "warnings": []
+}

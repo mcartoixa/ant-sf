@@ -54,7 +54,7 @@ public class RunTask extends SfTask {
                                 result.optInt("line"),
                                 result.optInt("column"),
                                 json.optString("name"),
-                                result.getBoolean("compiled") ? result.optString("compileProblem") : result.optString("exceptionMessage")
+                                result.getBoolean("compiled") ? result.optString("exceptionMessage") : result.optString("compileProblem")
                         );
                         this.log(message, Project.MSG_ERR);
 
