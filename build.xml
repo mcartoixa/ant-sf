@@ -46,7 +46,7 @@
 
 
   <target name="prepare.dependencies" depends="prepare.tasks.ivy">
-    <ivy:retrieve pattern="${ivy.lib.dir}/[conf]/[artifact].[ext]" log="quiet" />
+    <ivy:retrieve pattern="${ivy.lib.dir}/[conf]/[artifact](-[classifier]).[ext]" log="quiet" />
 
     <pathconvert property="ivy.compile.classpath" dirsep="/" pathsep=":">
       <path>
@@ -213,10 +213,10 @@
     </exec>
   </target>
 
-  <target name="analyze.pmd" depends="prepare.tmp,prepare.dependencies,init" if="env.PMD_HOME" description="Runs PMD on the project.">
+  <target name="analyze.pmd" depends="prepare.tmp,prepare.dependencies,init" description="Runs PMD on the project.">
     <taskdef name="pmd" classname="net.sourceforge.pmd.ant.PMDTask">
       <classpath>
-        <fileset dir="${env.PMD_HOME}/lib">
+        <fileset dir="${ivy.lib.dir}/analysis">
           <include name="**/*.jar" />
         </fileset>
       </classpath>

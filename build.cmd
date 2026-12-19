@@ -42,15 +42,15 @@ GOTO END
 IF NOT EXIST ivy MKDIR ivy
 PUSHD ivy
 IF NOT EXIST ivy.jar (
-    powershell.exe -NoLogo -NonInteractive -ExecutionPolicy ByPass -Command "& { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest https://repo1.maven.org/maven2/org/apache/ivy/ivy/$Env:_IVY_VERSION/ivy-$Env:_IVY_VERSION.jar -OutFile ivy.jar; }"
+    powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy ByPass -Command "& { $ErrorActionPreference = 'Stop'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest https://repo1.maven.org/maven2/org/apache/ivy/ivy/$Env:_IVY_VERSION/ivy-$Env:_IVY_VERSION.jar -OutFile ivy.jar; }"
     IF ERRORLEVEL 1 GOTO END_ERROR
 )
 POPD
-"%JAVA_HOME%\bin\java.exe" -jar ivy\ivy.jar -retrieve "ivy\lib\[conf]\[artifact].[ext]"
+"%JAVA_HOME%\bin\java.exe" -jar ivy\ivy.jar -retrieve "ivy\lib\[conf]\[artifact](-[classifier]).[ext]"
 IF ERRORLEVEL 1 GOTO END_ERROR
 
 ECHO.
-CALL "%ANT_HOME%\bin\ant.bat" -noclasspath -nouserlib -noinput -lib "ivy\lib\test" -Dverbosity=%VERBOSITY% -f %PROJECT% %TARGET%
+"%JAVA_HOME%\bin\java.exe" -cp ivy\lib\ant\ant-launcher.jar org.apache.tools.ant.launch.Launcher -noclasspath -nouserlib -noinput -lib "ivy\lib\test" -Dverbosity=%VERBOSITY% -f %PROJECT% %TARGET%
 IF ERRORLEVEL 1 GOTO END_ERROR
 GOTO END
 
@@ -70,7 +70,7 @@ IF "%PROCESSOR_ARCHITECTURE%"=="x86" (
 ::IF NOT "x%~5"=="x" GOTO ERROR_USAGE
 
 :ARGS_PARSE
-IF /I "%~1"=="clean"                SET TARGET=clean& RMDIR /S /Q .tmp 2>nul& RMDIR /S /Q ivy 2>nul& RMDIR /S /Q tmp 2>nul& RMDIR /F build.log 2>nul& SHIFT & GOTO ARGS_PARSE
+IF /I "%~1"=="clean"                SET TARGET=clean& RMDIR /S /Q .tmp 2>nul& RMDIR /S /Q ivy 2>nul& RMDIR /S /Q tmp 2>nul& DEL /F /Q build.log 2>nul& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="analyze"              SET TARGET=analyze& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="compile"              SET TARGET=compile& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="test"                 SET TARGET=test& SHIFT & GOTO ARGS_PARSE

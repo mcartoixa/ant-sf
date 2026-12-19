@@ -27,24 +27,6 @@ esac
 
 
 
-#Ant
-export ANT_HOME=$(pwd)/.tmp/apache-ant-$_ANT_VERSION
-if [ ! -f $ANT_HOME/bin/ant ]; then
-    wget -nv $_wget_interactive_options -O .tmp/apache-ant-$_ANT_VERSION-bin.tar.gz https://archive.apache.org/dist/ant/binaries/apache-ant-$_ANT_VERSION-bin.tar.gz
-    tar -xzvf .tmp/apache-ant-$_ANT_VERSION-bin.tar.gz -C .tmp
-fi
-echo \$ANT_HOME=$ANT_HOME
-
-# PMD
-# Best would to be able to manage PMD with Apache Ivy but this looks like an impossible task...
-export PMD_HOME=$(pwd)/.tmp/pmd-bin-$_PMD_VERSION
-if [ ! -f $PMD_HOME/bin/pmd ]; then
-    wget -nv $_wget_interactive_options -O .tmp/pmd-dist-$_PMD_VERSION-bin.zip https://github.com/pmd/pmd/releases/download/pmd_releases%2F$_PMD_VERSION/pmd-dist-$_PMD_VERSION-bin.zip
-    unzip .tmp/pmd-dist-$_PMD_VERSION-bin.zip -d .tmp
-fi
-echo \$PMD_HOME=$PMD_HOME
-echo
-
 if [ ! -f $(pwd)/.tmp/cloc.pl ]; then
     wget -nv $_wget_interactive_options -O .tmp/cloc.pl https://github.com/AlDanial/cloc/releases/download/v$_CLOC_VERSION/cloc-$_CLOC_VERSION.pl
 fi
@@ -60,6 +42,3 @@ fi
 
 if [ ! -d $JAVA_HOME ]; then error "Could not find Java JDK 11"; fi
 echo \$JAVA_HOME=$JAVA_HOME
-
-
-export PATH=$ANT_HOME/bin:$PATH

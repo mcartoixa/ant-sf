@@ -12,7 +12,7 @@ _VERBOSITY=verbose
 usage() {
     cat <<EOF
 Usage: $0 [TARGET] [OPTION]
-    TARGET          analyze|build|clean|compile|package|rebuild|test
+    TARGET          analyze|build|clean|compile|package|rebuild|release|test
     OPTION
         --log       Creates an extensive build.log file
         --help      Shows this help
@@ -39,9 +39,10 @@ failed() {
 # Note: Currently, last one on the command line wins (ex: rebuild clean == clean)
 for i in "$@"; do
     case $1 in
-        analyze|build|compile|package|rebuild|test) _TARGET=$1 ;;
+        analyze|build|compile|package|rebuild|release|test) _TARGET=$1 ;;
         clean) _TARGET=clean; rm -Rfd .tmp/; rm -Rfd ivy; rm -Rfd tmp; rm -f build.log ;;
-        --help) usage ;;
+        --log) _VERBOSITY=debug ;;
+        --help) usage; exit 0 ;;
         *) usage; error "Unknown option" ;;
     esac
     shift
@@ -53,13 +54,13 @@ if [ ! -f ivy/ivy.jar ]; then wget -nv --show-progress -O ivy/ivy.jar https://re
 if [ $? -ne 0 ]; then
     failed
 fi
-$JAVA_HOME/bin/java -jar ivy/ivy.jar -retrieve "ivy/lib/[conf]/[artifact].[ext]"
+$JAVA_HOME/bin/java -jar ivy/ivy.jar -retrieve "ivy/lib/[conf]/[artifact](-[classifier]).[ext]"
 if [ $? -ne 0 ]; then
     failed
 fi
 
 echo
-$ANT_HOME/bin/ant -noclasspath -nouserlib -noinput -lib "ivy/lib/test" -logger org.apache.tools.ant.listener.AnsiColorLogger -Dverbosity=$_VERBOSITY -f $_PROJECT $_TARGET
+$JAVA_HOME/bin/java -cp ivy/lib/ant/ant-launcher.jar org.apache.tools.ant.launch.Launcher -noclasspath -nouserlib -noinput -lib "ivy/lib/test" -logger org.apache.tools.ant.listener.AnsiColorLogger -Dverbosity=$_VERBOSITY -f $_PROJECT $_TARGET
 if [ $? -ne 0 ]; then
     failed
 fi

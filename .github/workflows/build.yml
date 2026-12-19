@@ -46,18 +46,14 @@ jobs:
       shell: bash
       run: |
         source .build/setenv.sh
-        # Only way to share environment variables between steps...
-        echo "ANT_HOME=$ANT_HOME" >> $GITHUB_ENV
-        echo "PMD_HOME=$PMD_HOME" >> $GITHUB_ENV
-        echo "$ANT_HOME/bin" >> $GITHUB_PATH
 
         mkdir -p ivy
         if [ ! -f ivy/ivy.jar ]; then wget -nv -O ivy/ivy.jar https://repo1.maven.org/maven2/org/apache/ivy/ivy/$_IVY_VERSION/ivy-$_IVY_VERSION.jar; fi
-        java -jar ivy/ivy.jar -retrieve "ivy/lib/[conf]/[artifact].[ext]" -confs build
+        java -jar ivy/ivy.jar -retrieve "ivy/lib/[conf]/[artifact](-[classifier]).[ext]" -confs build ant
     - name: Build
       shell: bash
       run: |
-        ant -noclasspath -nouserlib -noinput -logger org.apache.tools.ant.listener.AnsiColorLogger -Dverbosity=debug -f build.xml release
+        java -cp ivy/lib/ant/ant-launcher.jar org.apache.tools.ant.launch.Launcher -noclasspath -nouserlib -noinput -logger org.apache.tools.ant.listener.AnsiColorLogger -Dverbosity=debug -f build.xml release
     - name: Archive artifacts
       uses: actions/upload-artifact@v4
       with:
