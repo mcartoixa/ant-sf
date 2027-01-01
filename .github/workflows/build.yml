@@ -15,7 +15,7 @@ jobs:
       SF_AUTOUPDATE_DISABLE: true
       SF_HIDE_RELEASE_NOTES: true
       SF_HIDE_RELEASE_NOTES_FOOTER: true
-      SF_SKIP_VERSION_CHECK: true
+      SF_SKIP_NEW_VERSION_CHECK: true
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7

@@ -54,6 +54,16 @@ public class SfTaskTest {
     }
 
     @Test
+    public void executeShouldSetEnvironmentVariables() {
+        buildRule.executeTarget("execute-environment");
+        final String json = buildRule.getProject().getProperty("execute.json");
+        Assert.assertNotNull("JSON property should be set", json);
+        Assert.assertTrue("Automatic updates should be disabled", json.contains("\"SF_AUTOUPDATE_DISABLE\":\"true\""));
+        Assert.assertTrue("Container mode should be enabled", json.contains("\"SF_CONTAINER_MODE\":\"true\""));
+        Assert.assertTrue("New version check should be skipped", json.contains("\"SF_SKIP_NEW_VERSION_CHECK\":\"true\""));
+    }
+
+    @Test
     public void executeFailureShouldFailWithCommandMessage() {
         thrown.expect(BuildException.class);
         thrown.expectMessage("No authorization information found for unknownorg.");

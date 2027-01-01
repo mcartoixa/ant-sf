@@ -7,6 +7,9 @@
   <condition property="sf-failure-path" value=".\sf-failure.cmd" else="./sf-failure">
     <os family="dos" />
   </condition>
+  <condition property="sf-environment-path" value=".\sf-environment.cmd" else="./sf-environment">
+    <os family="dos" />
+  </condition>
 
   <target name="init">
     <taskdef uri="com.mcartoixa.ant.sf" resource="com/mcartoixa/ant/sf/antlib.xml" classpath="tmp/obj/classes" />
@@ -14,6 +17,10 @@
 
   <target name="execute-json" depends="init">
     <sf:org-display targetorg="testorganization" jsonproperty="execute.json" executable="${sf-path}" />
+  </target>
+
+  <target name="execute-environment" depends="init">
+    <sf:org-display targetorg="testorganization" jsonproperty="execute.json" executable="${sf-environment-path}" />
   </target>
 
   <target name="execute-failure" depends="init">

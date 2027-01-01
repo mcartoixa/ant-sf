@@ -176,7 +176,7 @@ public abstract class SfTask extends Task {
             final Project p = getProject();
             final Execute exe = new Execute(new SfOutputParser(getParser()));
             exe.setAntRun(p);
-            exe.setEnvironment(new String[]{"SF_AUTOUPDATE_DISABLE=true"});
+            exe.setEnvironment(new String[]{"SF_AUTOUPDATE_DISABLE=true", "SF_CONTAINER_MODE=true", "SF_SKIP_NEW_VERSION_CHECK=true"});
             exe.setWorkingDirectory(p.getBaseDir());
             exe.setCommandline(this.getCommandline().getCommandline());
             if (this.getExecutable().endsWith(".cmd")) {
